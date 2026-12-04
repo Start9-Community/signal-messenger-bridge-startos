@@ -36,7 +36,7 @@ The package uses the unmodified `bbernhard/signal-cli-rest-api` image on x86_64 
 
 `MODE=json-rpc` is fixed because the realtime receive stream depends on a resident daemon. The package also fixes the API port and Signal configuration path, then passes the remaining operator-controlled settings as environment variables.
 
-`MODE=json-rpc` runs signal-cli on the JVM rather than its native build. The package sets `JAVA_TOOL_OPTIONS=-XX:-UseBASE64Intrinsics` to mitigate Java4Shell (CVE-2026-114938) on affected x86-64 CPUs with AVX-512 VBMI; ARM64 is unaffected.
+`MODE=json-rpc` runs signal-cli on the JVM rather than its native build. The image's JRE is OpenJDK 25.0.5.1 (Debian `25.0.5.1+2-1~deb13u1`) on both architectures, which includes the fix for Java4Shell (CVE-2026-114938), so the package passes no JVM options of its own.
 
 The image runs as uid/gid 1000. A root oneshot creates `/data/signal-cli` and repairs its ownership before the image starts; the volume root remains root-owned.
 
@@ -92,7 +92,7 @@ Run this during first setup or when linking another account. It requests a short
 
 ### List Signal Accounts
 
-Use this to confirm linking, find the account number a client needs, inspect linked devices, or diagnose an untrusted contact key. It is read-only, safe to repeat, and normally completes in seconds.
+Use this to confirm linking, find the account number a client needs, inspect linked devices, or diagnose an untrusted contact key. An account linked without a phone number shows its account ID (Signal's ACI) instead; clients pass it wherever the API takes a number. It is read-only, safe to repeat, and normally completes in seconds.
 
 ### Revoke API Key
 
@@ -156,7 +156,6 @@ file_models:
   - store.json
   - credentials.json
 startos_managed_env_vars:
-  - JAVA_TOOL_OPTIONS
   - MODE
   - SIGNAL_CLI_CONFIG_DIR
   - PORT

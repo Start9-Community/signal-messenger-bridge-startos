@@ -40,8 +40,6 @@ export function computeStartEnv(
     // modes spawn a process per request and can only poll. `jsonrpc2-helper`
     // rejects anything but json-rpc/json-rpc-native outright.
     MODE: 'json-rpc',
-    // Mitigates CVE-2026-114938 (Java4Shell) until the image's JRE is patched.
-    JAVA_TOOL_OPTIONS: '-XX:-UseBASE64Intrinsics',
     // Pin the config dir rather than inheriting the image default, so the
     // volume layout this package backs up can't drift upstream.
     SIGNAL_CLI_CONFIG_DIR: configDir,

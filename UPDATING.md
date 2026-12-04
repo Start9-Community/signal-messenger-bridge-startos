@@ -58,7 +58,14 @@ signal-cli migrates its database forward and does not migrate back, so a large j
 downgrade path is one-way. Decide `migrations.down` in `startos/versions/current.ts` deliberately
 rather than inheriting it, and say so in the release notes if a rollback needs a restore.
 
-Keep the Java4Shell override in `computeStartEnv` until the packaged image's actual JRE is verified patched for CVE-2026-114938. A new image tag alone does not establish that.
+The image installs `openjdk-25-jre` unpinned from Debian, so a JRE security fix reaches it as a rebuild with no `Dockerfile` change, and the tag does not say which JRE it holds. `MODE=json-rpc` runs signal-cli on that JRE. When a JRE fix matters, read the version off both architectures of the tag rather than taking it from the release notes:
+
+```sh
+for arch in amd64 arm64; do
+  docker run --rm --platform "linux/$arch" --entrypoint dpkg-query \
+    bbernhard/signal-cli-rest-api:<tag> -W 'openjdk-25-jre*'
+done
+```
 
 **5. Did the REST surface change under us?**
 
@@ -70,6 +77,15 @@ curl -s http://localhost:8080/swagger/doc.json | jq -r '.paths | keys[]'
 
 The Version Info action surfaces `version`, `mode`, and per-endpoint `capabilities` from
 `/v1/about` — a capability disappearing is a silent break for whatever depended on it.
+
+Paths are not the whole surface. 0.102 changed what `GET /v1/accounts` returns, from number strings
+to `{number, aci}` objects, with the path unchanged and nothing in the release notes. So also diff
+the schemas in a clone of upstream, and read every hunk that touches an endpoint
+`startos/signal-client.ts` calls:
+
+```sh
+git diff <old-tag> <new-tag> -- src/docs/swagger.json
+```
 
 ## Applying the bump
 

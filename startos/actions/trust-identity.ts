@@ -55,7 +55,7 @@ const inputSpec = InputSpec.of({
     const accounts = await listAccounts(effects)
     const multiple = accounts.length > 1
 
-    for (const account of accounts) {
+    for (const { id: account } of accounts) {
       const identities = await listIdentities(effects, account)
       for (const identity of identities) {
         // A contact known only by UUID has no number; trust accepts either.
