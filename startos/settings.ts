@@ -51,6 +51,11 @@ export function computeStartEnv(
     // JSON_RPC_TRUST_NEW_IDENTITIES instead". So there is no second source of
     // truth to reconcile against — api-config.yml is never written here.
     JSON_RPC_TRUST_NEW_IDENTITIES: settings.trustNewIdentities,
+    // `on-start` is signal-cli's own default, so sending it changes nothing
+    // for an install that never opened the setting. `manual` makes signal-cli
+    // fetch only while a WebSocket client is attached to /v1/receive/{account}.
+    // Valid only under json-rpc — the image exits on it in any other mode.
+    JSON_RPC_RECEIVE_MODE: settings.receiveMode,
     DEFAULT_SIGNAL_TEXT_MODE: settings.defaultTextMode,
     LOG_LEVEL: settings.logLevel,
     // Deliberately NOT setting AUTO_RECEIVE_SCHEDULE: under json-rpc the image

@@ -61,7 +61,7 @@ Attachments cross the API rather than a shared folder: include outbound files as
 - **Revoke API Key** immediately removes a client's access. Create a replacement first when rotating credentials without downtime.
 - **Link Signal Account** produces a short-lived QR code for adding this service as a secondary device.
 - **List Signal Accounts** shows linked accounts, devices, and contact trust states.
-- **Signal Settings** controls skipped media downloads, trust policy, default text formatting, and log verbosity. Saving a real change restarts the service when needed.
+- **Signal Settings** controls skipped media downloads, receive mode, trust policy, default text formatting, and log verbosity. Saving a real change restarts the service when needed.
 - **Trust Identity** accepts a contact's changed key. Prefer entering a safety number you compared with the contact; trusting all known keys skips that verification.
 - **Version Info** reports the running API mode and capabilities for compatibility checks.
 - **Delete All Accounts and Data** permanently removes the local Signal identity, contacts, attachments, and messages. Stop the service first. API keys and settings remain.

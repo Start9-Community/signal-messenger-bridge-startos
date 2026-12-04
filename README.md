@@ -100,7 +100,7 @@ Run this when a hand-configured client should lose access. It removes every stor
 
 ### Signal Settings
 
-Use this for download suppression, identity trust policy, default text formatting, and log verbosity. It rewrites the settings section of `store.json`; a real change restarts a running service, while an unchanged save is a no-op. Repeating the same input is safe.
+Use this for download suppression, receive mode, identity trust policy, default text formatting, and log verbosity. Receive Mode defaults to On start, where signal-cli pulls messages from launch and drops any that arrive while no WebSocket client is attached to `/v1/receive/{account}`; Manual pulls only while a client is attached, so messages wait on Signal's servers in between. It rewrites the settings section of `store.json`; a real change restarts a running service, while an unchanged save is a no-op. Repeating the same input is safe.
 
 ### Trust Identity
 
@@ -159,6 +159,7 @@ startos_managed_env_vars:
   - MODE
   - SIGNAL_CLI_CONFIG_DIR
   - PORT
+  - JSON_RPC_RECEIVE_MODE
   - JSON_RPC_TRUST_NEW_IDENTITIES
   - DEFAULT_SIGNAL_TEXT_MODE
   - LOG_LEVEL

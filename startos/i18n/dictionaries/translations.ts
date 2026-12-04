@@ -123,6 +123,10 @@ export default {
     130: '- Número de seguridad verificado: signal-cli confía en la clave solo si el número que introduces coincide con ella, así que un número mal escrito o desactualizado se rechaza\n- Confiar en todas las claves conocidas, sin verificación: confía en todas las claves que signal-cli tiene para este contacto sin comprobarlas',
     131: 'ID de cuenta',
     132: 'Esta cuenta no tiene número de teléfono. Los clientes usan este ID allí donde la API espera un número de teléfono.',
+    133: 'Modo de recepción',
+    134: 'En el modo predeterminado «Al iniciar», los mensajes que llegan mientras no hay ningún suscriptor conectado se descartan sin aviso. En el modo «Manual», los mensajes permanecen en cola en el servidor y se entregan la próxima vez que se conecta un suscriptor.',
+    135: 'Al iniciar',
+    136: 'Manual',
   },
   de_DE: {
     0: 'Signal Messenger Bridge wird gestartet!',
@@ -246,6 +250,10 @@ export default {
     130: '- Geprüfte Sicherheitsnummer: signal-cli vertraut dem Schlüssel nur, wenn die eingegebene Nummer zu ihm passt, sodass eine vertippte oder veraltete Nummer abgelehnt wird\n- Allen bekannten Schlüsseln vertrauen — ohne Prüfung: vertraut jedem Schlüssel, den signal-cli für diesen Kontakt hat, ohne ihn zu prüfen',
     131: 'Konto-ID',
     132: 'Dieses Konto hat keine Telefonnummer. Clients verwenden diese ID überall dort, wo die API eine Telefonnummer erwartet.',
+    133: 'Empfangsmodus',
+    134: 'Im Standardmodus „Beim Start“ werden Nachrichten, die eintreffen, während kein Abonnent verbunden ist, stillschweigend verworfen. Im Modus „Manuell“ bleiben Nachrichten serverseitig in der Warteschlange und werden zugestellt, sobald sich wieder ein Abonnent verbindet.',
+    135: 'Beim Start',
+    136: 'Manuell',
   },
   pl_PL: {
     0: 'Uruchamianie Signal Messenger Bridge!',
@@ -369,6 +377,10 @@ export default {
     130: '- Zweryfikowany numer bezpieczeństwa: signal-cli ufa kluczowi tylko wtedy, gdy wpisany numer do niego pasuje, więc błędnie wpisany lub nieaktualny numer zostanie odrzucony\n- Zaufaj wszystkim znanym kluczom — bez weryfikacji: ufa każdemu kluczowi, który signal-cli ma dla tego kontaktu, bez sprawdzania go',
     131: 'Identyfikator konta',
     132: 'To konto nie ma numeru telefonu. Klienci używają tego identyfikatora wszędzie tam, gdzie API oczekuje numeru telefonu.',
+    133: 'Tryb odbioru',
+    134: 'W domyślnym trybie „Przy starcie” wiadomości przychodzące, gdy nie jest podłączony żaden subskrybent, są po cichu odrzucane. W trybie „Ręczny” wiadomości pozostają w kolejce po stronie serwera i są dostarczane przy następnym podłączeniu subskrybenta.',
+    135: 'Przy starcie',
+    136: 'Ręczny',
   },
   fr_FR: {
     0: 'Démarrage de Signal Messenger Bridge !',
@@ -492,5 +504,9 @@ export default {
     130: '- Numéro de sécurité vérifié : signal-cli ne fait confiance à la clé que si le numéro saisi lui correspond, donc un numéro mal saisi ou périmé est refusé\n- Faire confiance à toutes les clés connues — sans vérification : fait confiance à toutes les clés que signal-cli détient pour ce contact sans les vérifier',
     131: 'Identifiant du compte',
     132: 'Ce compte n’a pas de numéro de téléphone. Les clients utilisent cet identifiant partout où l’API attend un numéro de téléphone.',
+    133: 'Mode de réception',
+    134: 'Dans le mode par défaut « Au démarrage », les messages qui arrivent alors qu’aucun abonné n’est connecté sont supprimés sans avertissement. En mode « Manuel », les messages restent en file d’attente côté serveur et sont remis à la prochaine reconnexion d’un abonné.',
+    135: 'Au démarrage',
+    136: 'Manuel',
   },
 } satisfies Record<string, LangDict>
