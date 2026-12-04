@@ -40,8 +40,6 @@ export function computeStartEnv(
     // modes spawn a process per request and can only poll. `jsonrpc2-helper`
     // rejects anything but json-rpc/json-rpc-native outright.
     MODE: 'json-rpc',
-    // Mitigates CVE-2026-114938 (Java4Shell) until the image's JRE is patched.
-    JAVA_TOOL_OPTIONS: '-XX:-UseBASE64Intrinsics',
     // Pin the config dir rather than inheriting the image default, so the
     // volume layout this package backs up can't drift upstream.
     SIGNAL_CLI_CONFIG_DIR: configDir,
@@ -53,6 +51,11 @@ export function computeStartEnv(
     // JSON_RPC_TRUST_NEW_IDENTITIES instead". So there is no second source of
     // truth to reconcile against — api-config.yml is never written here.
     JSON_RPC_TRUST_NEW_IDENTITIES: settings.trustNewIdentities,
+    // `on-start` is signal-cli's own default, so sending it changes nothing
+    // for an install that never opened the setting. `manual` makes signal-cli
+    // fetch only while a WebSocket client is attached to /v1/receive/{account}.
+    // Valid only under json-rpc — the image exits on it in any other mode.
+    JSON_RPC_RECEIVE_MODE: settings.receiveMode,
     DEFAULT_SIGNAL_TEXT_MODE: settings.defaultTextMode,
     LOG_LEVEL: settings.logLevel,
     // Deliberately NOT setting AUTO_RECEIVE_SCHEDULE: under json-rpc the image
