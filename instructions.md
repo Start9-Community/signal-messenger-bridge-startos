@@ -30,7 +30,7 @@ This service does not register numbers. Signal registration requires a captcha o
 1. Start the service.
 2. Run **Link Signal Account**, choose the device name that should appear in Signal, and leave the result open.
 3. On the phone holding the account, open Signal → Settings → Linked devices → Link new device, then scan the QR code.
-4. Run **List Signal Accounts** to confirm the link and copy the account number your client will use. An account without a phone number shows an account ID instead; give your client that wherever it asks for the number.
+4. Run **List Signal Accounts** to confirm the link. Use the displayed phone number, or the account ID if there is no number, to identify the linked account in your client.
 5. Unless the client is a StartOS service that depends on Signal Messenger Bridge, run **Create API Key** and copy the returned token. The token is shown only when created.
 6. Give the client the API interface address and send the token as `Authorization: Bearer <token>` on every request, including WebSocket upgrades.
 
@@ -53,6 +53,8 @@ Receive messages over a WebSocket:
 wss://<your-address>/v1/receive/+15551234567
 ```
 
+Keep your client's WebSocket connected. The bridge does not buffer messages for disconnected clients.
+
 Attachments cross the API rather than a shared folder: include outbound files as base64 in the send payload and fetch inbound files from `/v1/attachments/{id}`.
 
 ## Actions
@@ -61,7 +63,7 @@ Attachments cross the API rather than a shared folder: include outbound files as
 - **Revoke API Key** immediately removes a client's access. Create a replacement first when rotating credentials without downtime.
 - **Link Signal Account** produces a short-lived QR code for adding this service as a secondary device.
 - **List Signal Accounts** shows linked accounts, devices, and contact trust states.
-- **Signal Settings** controls skipped media downloads, receive mode, trust policy, default text formatting, and log verbosity. Saving a real change restarts the service when needed.
+- **Signal Settings** controls skipped media downloads, trust policy, default text formatting, and log verbosity. Saving a real change restarts the service when needed.
 - **Trust Identity** accepts a contact's changed key. Prefer entering a safety number you compared with the contact; trusting all known keys skips that verification.
 - **Version Info** reports the running API mode and capabilities for compatibility checks.
 - **Delete All Accounts and Data** permanently removes the local Signal identity, contacts, attachments, and messages. Stop the service first. API keys and settings remain.

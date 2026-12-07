@@ -101,10 +101,7 @@ async function signalPut(
 
 /** One account this service is registered or linked to. */
 export interface SignalAccount {
-  /**
-   * What every `{number}` path parameter takes for this account: the E.164
-   * number, or the ACI (Signal's account UUID) when the account has none.
-   */
+  /** Account selector: the E.164 number when present, otherwise the ACI. */
   id: string
   /** E.164 number. Empty for an account linked without a phone number. */
   number: string
@@ -113,13 +110,8 @@ export interface SignalAccount {
 /**
  * The accounts this service is registered or linked to.
  *
- * Since 0.102 `GET /v1/accounts` answers with `{number, aci}` objects:
- * `number` is an empty string for an account that has no phone number, and the
- * ACI stands in for it on every other endpoint. Through 0.101 the same path
- * answered with bare number strings; those are still read, so a pin moved in
- * either direction keeps listing accounts instead of reporting none.
- *
- * An empty array is the normal state before anything is linked, not an error.
+ * Accepts E.164 strings (0.101) and `{ number, aci }` objects (0.102).
+ * An empty array is normal before anything is linked.
  */
 export async function listAccounts(
   effects: T.Effects,
@@ -129,10 +121,10 @@ export async function listAccounts(
   >(effects, '/v1/accounts')
 
   return raw.flatMap((entry) => {
-    const number = (typeof entry === 'string' ? entry : entry.number) ?? ''
-    const aci = (typeof entry === 'string' ? null : entry.aci) ?? ''
+    const { number, aci } =
+      typeof entry === 'string' ? { number: entry, aci: null } : entry
     const id = number || aci
-    return id ? [{ id, number }] : []
+    return id ? [{ id, number: number ?? '' }] : []
   })
 }
 

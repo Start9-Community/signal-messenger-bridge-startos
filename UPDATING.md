@@ -51,6 +51,11 @@ Both are contracts this package depends on. Under s6 they are read by
 (`-signal-cli-config="${SIGNAL_CLI_CONFIG_DIR}"`). `MODE=json-rpc` is required, not a preference —
 see `AGENTS.md`.
 
+Manual receive requires a delivery channel before the bridge starts the receive subscription and
+release of the subscription when the last WebSocket exits. In 0.102, a
+[failed WebSocket write](https://github.com/bbernhard/signal-cli-rest-api/blob/0.102/src/api/api.go#L590-L653)
+skips cleanup and can leave signal-cli receiving with no client connected.
+
 **4. Did signal-cli or libsignal-client jump?**
 
 Read `SIGNAL_CLI_VERSION` and `LIBSIGNAL_CLIENT_VERSION` from the upstream `Dockerfile` at the tag.

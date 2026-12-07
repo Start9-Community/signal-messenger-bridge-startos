@@ -10,22 +10,6 @@ import {
   SignalAccount,
 } from '../signal-client'
 
-/**
- * Show the Signal accounts this service is linked to, and the devices linked to
- * each of them — the "did the link work?" action, and where an operator finds
- * the number a consuming service needs.
- *
- * Accounts and devices are one action rather than two because `/v1/devices`
- * takes an account number: a standalone device list would have to enumerate
- * accounts anyway, or make the operator paste a number in from elsewhere.
- *
- * `/v1/accounts` returns an array and the image supports more than one
- * account, so this renders whatever is there rather than asserting a count.
- *
- * An account can be linked without a phone number. It is then addressed by its
- * ACI everywhere a number would go, so that is what gets shown for copying.
- */
-
 // Mirrors how setupI18n derives its locale, so dates render in the same
 // language as the surrounding labels.
 const LOCALE =
@@ -126,29 +110,20 @@ export const listSignalAccountsAction = sdk.Action.withoutInput(
     const members: T.ActionResultMember[] = []
     for (const account of accounts) {
       const entries: T.ActionResultMember[] = [
-        account.number
-          ? {
-              type: 'single',
-              name: i18n('Phone Number'),
-              description: null,
-              value: account.number,
-              copyable: true,
-              qr: false,
-              masked: false,
-              launchable: false,
-            }
-          : {
-              type: 'single',
-              name: i18n('Account ID'),
-              description: i18n(
-                'This account has no phone number. Clients use this ID wherever the API takes a phone number.',
+        {
+          type: 'single',
+          name: account.number ? i18n('Phone Number') : i18n('Account ID'),
+          description: account.number
+            ? null
+            : i18n(
+                'This account has no phone number. Use this ID to identify it in API requests.',
               ),
-              value: account.id,
-              copyable: true,
-              qr: false,
-              masked: false,
-              launchable: false,
-            },
+          value: account.id,
+          copyable: true,
+          qr: false,
+          masked: false,
+          launchable: false,
+        },
       ]
 
       // A device list that fails shouldn't cost the account list. Degrade to a

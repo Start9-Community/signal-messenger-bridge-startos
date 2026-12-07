@@ -10,7 +10,6 @@ export const MEDIA_KINDS = [
 ] as const
 export type MediaKind = (typeof MEDIA_KINDS)[number]
 
-const RECEIVE_MODES = ['on-start', 'manual'] as const
 const TRUST_MODES = ['on-first-use', 'always', 'never'] as const
 const TEXT_MODES = ['normal', 'styled'] as const
 const LOG_LEVELS = ['debug', 'info', 'warn', 'error'] as const
@@ -27,9 +26,6 @@ const settingsShape = z.looseObject({
   // Selected kinds are NOT downloaded (the env vars are `JSON_RPC_IGNORE_*`).
   // Stored in the env's polarity so the mapping stays a lookup, not a negation.
   skipMedia: z.array(z.enum(MEDIA_KINDS)).catch([]),
-  // When signal-cli pulls messages from Signal: from launch, or only while a
-  // client is attached to the receive stream.
-  receiveMode: z.enum(RECEIVE_MODES).catch('on-start'),
   trustNewIdentities: z.enum(TRUST_MODES).catch('on-first-use'),
   defaultTextMode: z.enum(TEXT_MODES).catch('normal'),
   logLevel: z.enum(LOG_LEVELS).catch('info'),
@@ -44,7 +40,6 @@ export type SignalSettings = z.infer<typeof settingsShape>
  */
 export const SETTINGS_DEFAULTS: SignalSettings = {
   skipMedia: [],
-  receiveMode: 'on-start',
   trustNewIdentities: 'on-first-use',
   defaultTextMode: 'normal',
   logLevel: 'info',

@@ -39,17 +39,6 @@ const inputSpec = InputSpec.of({
       stickers: i18n('Stickers'),
     },
   }),
-  receiveMode: Value.select({
-    name: i18n('Receive Mode'),
-    description: i18n(
-      'In the default "On start" mode, messages arriving while no subscriber is attached are silently dropped. In "Manual" mode, messages remain queued server-side and are delivered on the next subscriber re-attach.',
-    ),
-    default: SETTINGS_DEFAULTS.receiveMode,
-    values: {
-      'on-start': i18n('On start'),
-      manual: i18n('Manual'),
-    },
-  }),
   trustNewIdentities: Value.select({
     name: i18n('Trust New Identities'),
     description: i18n(
@@ -108,7 +97,6 @@ export const signalSettingsAction = sdk.Action.withInput(
       skipMedia: MEDIA_KINDS.filter((kind) =>
         input.skipMedia.includes(kind),
       ) as MediaKind[],
-      receiveMode: input.receiveMode,
       trustNewIdentities: input.trustNewIdentities,
       defaultTextMode: input.defaultTextMode,
       logLevel: input.logLevel,

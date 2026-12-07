@@ -36,7 +36,7 @@ The package uses the unmodified `bbernhard/signal-cli-rest-api` image on x86_64 
 
 `MODE=json-rpc` is fixed because the realtime receive stream depends on a resident daemon. The package also fixes the API port and Signal configuration path, then passes the remaining operator-controlled settings as environment variables.
 
-`MODE=json-rpc` runs signal-cli on the JVM rather than its native build. The image's JRE is OpenJDK 25.0.5.1 (Debian `25.0.5.1+2-1~deb13u1`) on both architectures, which includes the fix for Java4Shell (CVE-2026-114938), so the package passes no JVM options of its own.
+`MODE=json-rpc` runs signal-cli on the image's JVM rather than its native build. The package does not override JVM options.
 
 The image runs as uid/gid 1000. A root oneshot creates `/data/signal-cli` and repairs its ownership before the image starts; the volume root remains root-owned.
 
@@ -92,7 +92,7 @@ Run this during first setup or when linking another account. It requests a short
 
 ### List Signal Accounts
 
-Use this to confirm linking, find the account number a client needs, inspect linked devices, or diagnose an untrusted contact key. An account linked without a phone number shows its account ID (Signal's ACI) instead; clients pass it wherever the API takes a number. It is read-only, safe to repeat, and normally completes in seconds.
+Use this to confirm linking, find the account number a client needs, inspect linked devices, or diagnose an untrusted contact key. An account linked without a phone number shows its account ID (Signal's ACI) instead; clients use it to identify that account in API requests. It is read-only, safe to repeat, and normally completes in seconds.
 
 ### Revoke API Key
 
@@ -100,7 +100,7 @@ Run this when a hand-configured client should lose access. It removes every stor
 
 ### Signal Settings
 
-Use this for download suppression, receive mode, identity trust policy, default text formatting, and log verbosity. Receive Mode defaults to On start, where signal-cli pulls messages from launch and drops any that arrive while no WebSocket client is attached to `/v1/receive/{account}`; Manual pulls only while a client is attached, so messages wait on Signal's servers in between. It rewrites the settings section of `store.json`; a real change restarts a running service, while an unchanged save is a no-op. Repeating the same input is safe.
+Use this for download suppression, identity trust policy, default text formatting, and log verbosity. It rewrites the settings section of `store.json`; a real change restarts a running service, while an unchanged save is a no-op. Repeating the same input is safe.
 
 ### Trust Identity
 
@@ -138,6 +138,7 @@ A restore reinstates the package and its volumes at their backed-up version and 
 4. Attachments cross the HTTP API as request data or attachment downloads. The package exposes no shared file volume to consumers.
 5. Realtime receive requires json-rpc mode, so modes that spawn signal-cli for each request are unavailable.
 6. The image supports multiple linked accounts; the package presents all accounts but does not enforce a single-account policy.
+7. Receive mode is fixed to `on-start`; Manual receive is unavailable.
 
 ---
 
@@ -157,9 +158,9 @@ file_models:
   - credentials.json
 startos_managed_env_vars:
   - MODE
+  - JSON_RPC_RECEIVE_MODE
   - SIGNAL_CLI_CONFIG_DIR
   - PORT
-  - JSON_RPC_RECEIVE_MODE
   - JSON_RPC_TRUST_NEW_IDENTITIES
   - DEFAULT_SIGNAL_TEXT_MODE
   - LOG_LEVEL
