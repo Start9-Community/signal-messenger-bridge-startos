@@ -7,20 +7,8 @@ import {
   listAccounts,
   listDevices,
   listIdentities,
+  SignalAccount,
 } from '../signal-client'
-
-/**
- * Show the Signal accounts this service is linked to, and the devices linked to
- * each of them — the "did the link work?" action, and where an operator finds
- * the number a consuming service needs.
- *
- * Accounts and devices are one action rather than two because `/v1/devices`
- * takes an account number: a standalone device list would have to enumerate
- * accounts anyway, or make the operator paste a number in from elsewhere.
- *
- * `/v1/accounts` returns a bare array and the image supports more than one
- * account, so this renders whatever is there rather than asserting a count.
- */
 
 // Mirrors how setupI18n derives its locale, so dates render in the same
 // language as the surrounding labels.
@@ -94,7 +82,7 @@ export const listSignalAccountsAction = sdk.Action.withoutInput(
     visibility: 'enabled',
   }),
   async ({ effects }) => {
-    let accounts: string[]
+    let accounts: SignalAccount[]
     try {
       accounts = await listAccounts(effects)
     } catch (err) {
@@ -124,9 +112,13 @@ export const listSignalAccountsAction = sdk.Action.withoutInput(
       const entries: T.ActionResultMember[] = [
         {
           type: 'single',
-          name: i18n('Phone Number'),
-          description: null,
-          value: account,
+          name: account.number ? i18n('Phone Number') : i18n('Account ID'),
+          description: account.number
+            ? null
+            : i18n(
+                'This account has no phone number. Use this ID to identify it in API requests.',
+              ),
+          value: account.id,
           copyable: true,
           qr: false,
           masked: false,
@@ -137,7 +129,7 @@ export const listSignalAccountsAction = sdk.Action.withoutInput(
       // A device list that fails shouldn't cost the account list. Degrade to a
       // note against that account and carry on.
       try {
-        const devices = await listDevices(effects, account)
+        const devices = await listDevices(effects, account.id)
         entries.push({
           type: 'group',
           name: i18n('Linked Devices'),
@@ -163,7 +155,7 @@ export const listSignalAccountsAction = sdk.Action.withoutInput(
       // reason devices do: /v1/identities takes an account number, so a
       // standalone list would make the operator paste one in from here anyway.
       try {
-        const identities = await listIdentities(effects, account)
+        const identities = await listIdentities(effects, account.id)
         entries.push({
           type: 'group',
           name: i18n('Contact Identities'),
@@ -204,7 +196,7 @@ export const listSignalAccountsAction = sdk.Action.withoutInput(
 
       members.push({
         type: 'group',
-        name: account,
+        name: account.id,
         description: null,
         value: entries,
       })

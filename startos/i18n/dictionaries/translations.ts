@@ -121,6 +121,8 @@ export default {
     128: 'La API de Signal no devolvió ningún enlace de dispositivo.',
     129: 'La etiqueta debe contener un carácter visible.',
     130: '- Número de seguridad verificado: signal-cli confía en la clave solo si el número que introduces coincide con ella, así que un número mal escrito o desactualizado se rechaza\n- Confiar en todas las claves conocidas, sin verificación: confía en todas las claves que signal-cli tiene para este contacto sin comprobarlas',
+    131: 'ID de cuenta',
+    132: 'Esta cuenta no tiene número de teléfono. Usa este ID para identificarla en las solicitudes a la API.',
   },
   de_DE: {
     0: 'Signal Messenger Bridge wird gestartet!',
@@ -242,6 +244,8 @@ export default {
     128: 'Die Signal-API hat keinen Gerätelink zurückgegeben.',
     129: 'Die Bezeichnung muss ein sichtbares Zeichen enthalten.',
     130: '- Geprüfte Sicherheitsnummer: signal-cli vertraut dem Schlüssel nur, wenn die eingegebene Nummer zu ihm passt, sodass eine vertippte oder veraltete Nummer abgelehnt wird\n- Allen bekannten Schlüsseln vertrauen — ohne Prüfung: vertraut jedem Schlüssel, den signal-cli für diesen Kontakt hat, ohne ihn zu prüfen',
+    131: 'Konto-ID',
+    132: 'Dieses Konto hat keine Telefonnummer. Verwende diese ID in API-Anfragen, um das Konto anzugeben.',
   },
   pl_PL: {
     0: 'Uruchamianie Signal Messenger Bridge!',
@@ -363,6 +367,8 @@ export default {
     128: 'API Signal nie zwróciło linku urządzenia.',
     129: 'Etykieta musi zawierać widoczny znak.',
     130: '- Zweryfikowany numer bezpieczeństwa: signal-cli ufa kluczowi tylko wtedy, gdy wpisany numer do niego pasuje, więc błędnie wpisany lub nieaktualny numer zostanie odrzucony\n- Zaufaj wszystkim znanym kluczom — bez weryfikacji: ufa każdemu kluczowi, który signal-cli ma dla tego kontaktu, bez sprawdzania go',
+    131: 'Identyfikator konta',
+    132: 'To konto nie ma numeru telefonu. Użyj tego identyfikatora, aby wskazać je w żądaniach do API.',
   },
   fr_FR: {
     0: 'Démarrage de Signal Messenger Bridge !',
@@ -484,5 +490,7 @@ export default {
     128: 'L’API Signal n’a renvoyé aucun lien d’appareil.',
     129: 'Le libellé doit contenir un caractère visible.',
     130: '- Numéro de sécurité vérifié : signal-cli ne fait confiance à la clé que si le numéro saisi lui correspond, donc un numéro mal saisi ou périmé est refusé\n- Faire confiance à toutes les clés connues — sans vérification : fait confiance à toutes les clés que signal-cli détient pour ce contact sans les vérifier',
+    131: 'Identifiant du compte',
+    132: 'Ce compte n’a pas de numéro de téléphone. Utilisez cet identifiant pour le désigner dans les requêtes à l’API.',
   },
 } satisfies Record<string, LangDict>

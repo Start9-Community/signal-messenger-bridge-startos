@@ -47,6 +47,8 @@ const dict = {
   'Devices linked to this account, with when each was linked and when Signal last saw it. Signal reports last-seen as a date only.': 31,
   'Primary device': 32,
   'Could not read the linked devices for this account.': 33,
+  'Account ID': 131,
+  'This account has no phone number. Use this ID to identify it in API requests.': 132,
 
   // version-info action
   'Version Info': 34,

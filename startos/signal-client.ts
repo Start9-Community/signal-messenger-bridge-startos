@@ -99,14 +99,33 @@ async function signalPut(
   }
 }
 
+/** One account this service is registered or linked to. */
+export interface SignalAccount {
+  /** Account selector: the E.164 number when present, otherwise the ACI. */
+  id: string
+  /** E.164 number. Empty for an account linked without a phone number. */
+  number: string
+}
+
 /**
- * The E.164 numbers this service is registered or linked to.
+ * The accounts this service is registered or linked to.
  *
- * `GET /v1/accounts` answers with a bare array of strings. An empty array is
- * the normal state before anything is linked, not an error.
+ * Accepts E.164 strings (0.101) and `{ number, aci }` objects (0.102).
+ * An empty array is normal before anything is linked.
  */
-export function listAccounts(effects: T.Effects): Promise<string[]> {
-  return signalGet<string[]>(effects, '/v1/accounts')
+export async function listAccounts(
+  effects: T.Effects,
+): Promise<SignalAccount[]> {
+  const raw = await signalGet<
+    (string | { number?: string | null; aci?: string | null })[]
+  >(effects, '/v1/accounts')
+
+  return raw.flatMap((entry) => {
+    const { number, aci } =
+      typeof entry === 'string' ? { number: entry, aci: null } : entry
+    const id = number || aci
+    return id ? [{ id, number: number ?? '' }] : []
+  })
 }
 
 /** One entry of `GET /v1/devices/{number}`. */
